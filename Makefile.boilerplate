@@ -100,12 +100,15 @@ else
 	@printf '\e[33;1mWarning: "ansible-lint" not found! Skipped tests!\e[0m\n'
 endif
 endif
-#	Run ansible-lint ...
+#	Run ansible-lint, without the deprecation warnings that ansible-core emits
+#	when ansible-lint lists all of its plugins ...
 ifneq ("$(wildcard $(VENV_BIN))","")
-	"$(VENV_BIN)"/ansible-lint --offline --project-dir "$(SOURCE_ROOT)" --show-relpath
+	ANSIBLE_DEPRECATION_WARNINGS=False \
+	 "$(VENV_BIN)"/ansible-lint --offline --project-dir "$(SOURCE_ROOT)" --show-relpath
 else
 ifneq ("$(shell command -v ansible-lint)","")
-	ansible-lint --offline --project-dir "$(SOURCE_ROOT)" --show-relpath
+	ANSIBLE_DEPRECATION_WARNINGS=False \
+	 ansible-lint --offline --project-dir "$(SOURCE_ROOT)" --show-relpath
 endif
 endif
 	@echo
