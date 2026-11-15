@@ -60,6 +60,10 @@ endif
 
 ifneq ("$(wildcard $(VENV_BIN))","")
 check-ansible: $(VENV_BIN)/ansible-lint
+# Put the virtual environment first in PATH, so that ansible-lint and the
+# tools it calls are taken from it (and ansible-lint doesn't warn that it had
+# to alter PATH):
+check-ansible: export PATH := $(VENV_BIN):$(PATH)
 endif
 check-ansible:
 #	Check Ansible executable ...
