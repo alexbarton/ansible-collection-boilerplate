@@ -15,7 +15,9 @@ project).
 More information can be found online here:
 
 - [GitHub](https://github.com/alexbarton/ansible-collection-boilerplate)
-- [Ansible Galaxy](https://galaxy.ansible.com/ui/repo/published/alexbarton/boilerplate/)
+- [Ansible Galaxy][galaxy]
+
+[galaxy]: https://galaxy.ansible.com/ui/repo/published/alexbarton/boilerplate/
 
 *Note:* This is *version 2* of the Ansible Boilerplate Collection. Please see
 below for upgrade information!
